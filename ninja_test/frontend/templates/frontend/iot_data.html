@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IoT Data</title>
+    <script>
+        async function fetchIoTData() {
+            const response = await fetch('/api/iotdata');
+            const data = await response.json();
+            const list = document.getElementById('iot-list');
+            list.innerHTML = '';
+            if (data.length === 0) {
+                list.innerHTML = '<li>No IoT data found.</li>';
+            } else {
+                data.forEach(d => {
+                    list.innerHTML += `<li>Device: ${d.device_id}, Value: ${d.value}, Time: ${d.timestamp}</li>`;
+                });
+            }
+        }
+        window.onload = fetchIoTData;
+    </script>
+</head>
+<body>
+    <h1>IoT Data</h1>
+    <ul id="iot-list"></ul>
+    <a href="/">Back to Home</a>
+</body>
+</html>
